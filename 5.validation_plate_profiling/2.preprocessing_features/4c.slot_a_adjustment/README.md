@@ -34,8 +34,9 @@ All files are in `../data/` (git ignores it), next to the profiles that they com
 
 - Every cell and well has two more columns: `Metadata_slot` (A, B, or C for the compound wells, missing for the controls) and `Metadata_slot_a_adjusted` (true for the cells and wells that were shifted, the compounds in slot A wells).
 - Controls and the compounds in slots B and C are not changed, and neither is the position tilt.
+- The adjusted profiles are normalized: they start from the position-corrected profiles, which are the normalized profiles of step 2 (`<plate>_sc_normalized.parquet`) with the position tilt subtracted in step 4b. They are not normalized again.
 - The feature-selected files keep the features of step 4b, so the only difference to the position-corrected profiles is the shift. Feature selection is not run again.
-- The bulk profiles are shifted like the cells: the median of cells that all shift by the same vector is the median shifted by that vector. The median of the adjusted cells of every well equals the adjusted bulk profile of the well (the largest difference is 2e-16; `1.apply_slot_a_adjustment.ipynb` prints it for every plate and stops before it writes anything if a plate differs by more than 1e-6).
+- The bulk profiles are shifted like the cells: the median of cells that all shift by the same vector is the median shifted by that vector. The median of the adjusted cells of every well equals the adjusted bulk profile of the well (the largest difference is 2e-16; `1.apply_slot_a_adjustment.ipynb` prints it for every plate and stops before it writes anything if a plate differs by more than 1e-6, or if the single-cell and bulk profiles do not have the same plates). The copy of the estimate is written after the profiles.
 - Like step 4b and 5, step 4c saves locally only. Copy the files to the folder that the hit calling reads (`validation_profiles/` on bandicoot) to use them there.
 
 ## Notebooks
